@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - PetShop Patas Felizes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1;
+        }
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #198754;
+        }
+        .stock-badge {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com Navbar Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-heart-pulse"></i> PetShop Patas Felizes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="produtos.html">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicos.html">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agendamento.html">Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-cliente.html">Cadastro</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <!-- Header da Página -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-primary mb-3">Nossos Produtos</h1>
+                <p class="lead">Encontre tudo que seu pet precisa com a melhor qualidade</p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h5 class="card-title mb-0">Filtrar por Categoria:</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="btn-group w-100" role="group">
+                                    <button type="button" class="btn btn-outline-primary active" onclick="filtrarProdutos('todos')">
+                                        Todos
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" onclick="filtrarProdutos('acessorios')">
+                                        Acessórios
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" onclick="filtrarProdutos('racoes')">
+                                        Rações
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" onclick="filtrarProdutos('higiene')">
+                                        Higiene
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produtos - Acessórios -->
+        <section id="acessorios" class="product-category mb-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="text-primary border-bottom pb-2">
+                        <i class="bi bi-bag"></i> Acessórios
+                    </h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Produto 1 -->
+                <div class="col-md-6 col-lg-3" data-category="acessorios">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-warning text-dark">Acessório</span>
+                        <img src="assets/imagens/coleira-personalizada.jpg" class="card-img-top" 
+                             alt="Coleira personalizada para cães de nylon resistente na cor azul com tag de identificação" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Coleira Personalizada</h5>
+                            <p class="card-text flex-grow-1">Coleira de nylon resistente com tag de identificação personalizável, ideal para passeios seguros.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 25,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-primary btn-sm" onclick="adicionarAoCarrinho(1)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="col-md-6 col-lg-3" data-category="acessorios">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-warning text-dark">Acessório</span>
+                        <img src="assets/imagens/cama-confortavel.jpg" class="card-img-top" 
+                             alt="Cama macia para pets na cor bege com bordas elevadas para maior conforto" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Cama Confortável</h5>
+                            <p class="card-text flex-grow-1">Cama macia e aconchegante para cães e gatos de todos os portes, com material antialérgico.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 89,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-primary btn-sm" onclick="adicionarAoCarrinho(2)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="col-md-6 col-lg-3" data-category="acessorios">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-warning text-dark">Acessório</span>
+                        <img src="assets/imagens/brinquedo-interativo.jpg" class="card-img-top" 
+                             alt="Brinquedo interativo para cães em formato de osso com textura rugosa" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Brinquedo Interativo</h5>
+                            <p class="card-text flex-grow-1">Brinquedo educativo que estimula a inteligência e diverte seu pet por horas.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 34,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-warning">Últimas unidades</span>
+                                    <button class="btn btn-primary btn-sm" onclick="adicionarAoCarrinho(3)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="col-md-6 col-lg-3" data-category="acessorios">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-warning text-dark">Acessório</span>
+                        <img src="assets/imagens/comedouro-elevado.jpg" class="card-img-top" 
+                             alt="Comedouro elevado para cães de tamanho médio na cor azul com base antiderrapante" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Comedouro Elevado</h5>
+                            <p class="card-text flex-grow-1">Comedouro ergonômico que melhora a postura durante as refeições, prevenindo problemas digestivos.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 45,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-primary btn-sm" onclick="adicionarAoCarrinho(4)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos - Rações -->
+        <section id="racoes" class="product-category mb-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="text-success border-bottom pb-2">
+                        <i class="bi bi-egg-fried"></i> Rações
+                    </h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Produto 1 -->
+                <div class="col-md-6 col-lg-3" data-category="racoes">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-success">Ração</span>
+                        <img src="assets/imagens/racao-premium-caes.jpg" class="card-img-top" 
+                             alt="Saco de ração premium para cães adultos sabor frango e arroz, pacote de 15kg" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Raçāo Premium Cães</h5>
+                            <p class="card-text flex-grow-1">Raçāo super premium para cães adultos, sabor frango e arroz. Pacote de 15kg.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 189,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-success btn-sm" onclick="adicionarAoCarrinho(5)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="col-md-6 col-lg-3" data-category="racoes">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-success">Ração</span>
+                        <img src="assets/imagens/racao-gatos-castrados.jpg" class="card-img-top" 
+                             alt="Saco de ração especial para gatos castrados, controle de peso, pacote de 10kg" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Ração Gatos Castrados</h5>
+                            <p class="card-text flex-grow-1">Ração especial para gatos castrados, controle de peso e saúde urinária. Pacote de 10kg.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 129,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-success btn-sm" onclick="adicionarAoCarrinho(6)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="col-md-6 col-lg-3" data-category="racoes">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-success">Ração</span>
+                        <img src="assets/imagens/racao-filhotes.jpg" class="card-img-top" 
+                             alt="Saco de ração para filhotes de cães, fórmula de crescimento, pacote de 12kg" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Ração para Filhotes</h5>
+                            <p class="card-text flex-grow-1">Fórmula especial para filhotes com nutrientes essenciais para o crescimento saudável. 12kg.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 159,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-success btn-sm" onclick="adicionarAoCarrinho(7)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="col-md-6 col-lg-3" data-category="racoes">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-success">Ração</span>
+                        <img src="assets/imagens/racao-idosos.jpg" class="card-img-top" 
+                             alt="Saco de ração para cães idosos, fórmula senior com glucosamina, pacote de 8kg" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Ração para Idosos</h5>
+                            <p class="card-text flex-grow-1">Fórmula senior para cães idosos com glucosamina para articulações. Pacote de 8kg.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 139,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-warning">Últimas unidades</span>
+                                    <button class="btn btn-success btn-sm" onclick="adicionarAoCarrinho(8)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos - Higiene -->
+        <section id="higiene" class="product-category mb-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="text-info border-bottom pb-2">
+                        <i class="bi bi-droplet"></i> Higiene e Limpeza
+                    </h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Produto 1 -->
+                <div class="col-md-6 col-lg-3" data-category="higiene">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-info">Higiene</span>
+                        <img src="assets/imagens/fraldas-descartaveis.jpg" class="card-img-top" 
+                             alt="Pacote de fraldas descartáveis para cães com 30 unidades, tamanho médio" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Fraldas Descartáveis</h5>
+                            <p class="card-text flex-grow-1">Pacote com 30 fraldas descartáveis para cães. Absorventes e confortáveis, vários tamanhos.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 45,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-info btn-sm" onclick="adicionarAoCarrinho(9)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="col-md-6 col-lg-3" data-category="higiene">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-info">Higiene</span>
+                        <img src="assets/imagens/tapete-higienico.jpg" class="card-img-top" 
+                             alt="Pacote de tapetes higiênicos para pets, 30 unidades com alta absorção" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Tapete Higiênico</h5>
+                            <p class="card-text flex-grow-1">Tapete higiênico absorvente, pacote com 30 unidades. Controla odores e é super absorvente.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 39,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-info btn-sm" onclick="adicionarAoCarrinho(10)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="col-md-6 col-lg-3" data-category="higiene">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-info">Higiene</span>
+                        <img src="assets/imagens/shampoo-hipoalergenico.jpg" class="card-img-top" 
+                             alt="Frascos de shampoo hipoalergênico para pets com fórmula suave para pele sensível" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Shampoo Hipoalergênico</h5>
+                            <p class="card-text flex-grow-1">Shampoo suave para pets com pele sensível. Limpa profundamente sem irritar. 500ml.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 28,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-success">Em estoque</span>
+                                    <button class="btn btn-info btn-sm" onclick="adicionarAoCarrinho(11)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="col-md-6 col-lg-3" data-category="higiene">
+                    <div class="card product-card h-100">
+                        <span class="category-badge badge bg-info">Higiene</span>
+                        <img src="assets/imagens/desodorante-ambiental.jpg" class="card-img-top" 
+                             alt="Spray desodorante ambiental para eliminar odores de pets, fragrância neutra" 
+                             height="200">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Desodorante Ambiental</h5>
+                            <p class="card-text flex-grow-1">Elimina odores de pets do ambiente. Fragrância neutra, seguro para animais. 500ml.</p>
+                            <div class="mt-auto">
+                                <div class="price">R$ 22,90</div>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="stock-badge badge bg-warning">Últimas unidades</span>
+                                    <button class="btn btn-info btn-sm" onclick="adicionarAoCarrinho(12)">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrinho Flutuante -->
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+            <div id="carrinhoToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <i class="bi bi-cart-check text-primary me-2"></i>
+                    <strong class="me-auto">Carrinho</strong>
+                    <small>Agora</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+                </div>
+                <div class="toast-body" id="toastMessage">
+                    Produto adicionado ao carrinho!
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>PetShop Patas Felizes</h5>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2010</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="produtos.html" class="text-light">Produtos</a></li>
+                        <li><a href="servicos.html" class="text-light">Serviços</a></li>
+                        <li><a href="agendamento.html" class="text-light">Agendamento</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato</h5>
+                    <p><i class="bi bi-telephone"></i> (11) 1234-5678</p>
+                    <p><i class="bi bi-whatsapp"></i> (11) 98765-4321</p>
+                    <p><i class="bi bi-envelope"></i> contato@patasfelizes.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 PetShop Patas Felizes - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script>
+        let carrinho = [];
+        let carrinhoToast = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            carrinhoToast = new bootstrap.Toast(document.getElementById('carrinhoToast'));
+        });
+
+        function filtrarProdutos(categoria) {
+            const produtos = document.querySelectorAll('[data-category]');
+            const botoes = document.querySelectorAll('.btn-group .btn');
+            
+            // Atualizar botões ativos
+            botoes.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filtrar produtos
+            produtos.forEach(produto => {
+                if (categoria === 'todos' || produto.dataset.category === categoria) {
+                    produto.style.display = 'block';
+                } else {
+                    produto.style.display = 'none';
+                }
+            });
+        }
+
+        function adicionarAoCarrinho(idProduto) {
+            const produtos = {
+                1: { nome: 'Coleira Personalizada', preco: 25.90 },
+                2: { nome: 'Cama Confortável', preco: 89.90 },
+                3: { nome: 'Brinquedo Interativo', preco: 34.90 },
+                4: { nome: 'Comedouro Elevado', preco: 45.90 },
+                5: { nome: 'Ração Premium Cães', preco: 189.90 },
+                6: { nome: 'Ração Gatos Castrados', preco: 129.90 },
+                7: { nome: 'Ração para Filhotes', preco: 159.90 },
+                8: { nome: 'Ração para Idosos', preco: 139.90 },
+                9: { nome: 'Fraldas Descartáveis', preco: 45.90 },
+                10: { nome: 'Tapete Higiênico', preco: 39.90 },
+                11: { nome: 'Shampoo Hipoalergênico', preco: 28.90 },
+                12: { nome: 'Desodorante Ambiental', preco: 22.90 }
+            };
+
+            const produto = produtos[idProduto];
+            carrinho.push(produto);
+            
+            // Atualizar mensagem do toast
+            document.getElementById('toastMessage').textContent = 
+                `${produto.nome} adicionado ao carrinho! Total: R$ ${calcularTotal().toFixed(2)}`;
+            
+            // Mostrar toast
+            carrinhoToast.show();
+            
+            // Animação de confirmação
+            const botao = event.target;
+            const originalText = botao.innerHTML;
+            botao.innerHTML = '<i class="bi bi-check-lg"></i> Adicionado!';
+            botao.classList.remove('btn-primary', 'btn-success', 'btn-info');
+            botao.classList.add('btn-success');
+            
+            setTimeout(() => {
+                botao.innerHTML = originalText;
+                botao.classList.remove('btn-success');
+                if (botao.classList.contains('btn-outline-primary')) {
+                    botao.classList.add('btn-primary');
+                } else if (botao.classList.contains('btn-outline-success')) {
+                    botao.classList.add('btn-success');
+                } else if (botao.classList.contains('btn-outline-info')) {
+                    botao.classList.add('btn-info');
+                }
+            }, 2000);
+        }
+
+        function calcularTotal() {
+            return carrinho.reduce((total, produto) => total + produto.preco, 0);
+        }
+
+        // Efeito de contagem para preços (opcional)
+        function animarContagemPreco(elemento, valorFinal) {
+            let valorAtual = 0;
+            const incremento = valorFinal / 50;
+            const timer = setInterval(() => {
+                valorAtual += incremento;
+                if (valorAtual >= valorFinal) {
+                    valorAtual = valorFinal;
+                    clearInterval(timer);
+                }
+                elemento.textContent = `R$ ${valorAtual.toFixed(2)}`;
+            }, 20);
+        }
+
+        // Animar preços quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.price').forEach(precoElement => {
+                const precoTexto = precoElement.textContent.replace('R$ ', '').replace(',', '.');
+                const precoNumero = parseFloat(precoTexto);
+                animarContagemPreco(precoElement, precoNumero);
+            });
+        });
+    </script>
+</body>
+</html>

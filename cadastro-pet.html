@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Pet - PetShop Patas Felizes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Cabeçalho com Navbar Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-heart-pulse"></i> PetShop Patas Felizes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="produtos.html">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicos.html">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agendamento.html">Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-cliente.html">Cadastro Cliente</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="cadastro-pet.html">Cadastro Pet</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h2 class="card-title mb-0">
+                            <i class="bi bi-heart"></i> Cadastro do Pet
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCadastroPet" onsubmit="validarFormularioPet(event)">
+                            
+                            <!-- Informações Básicas do Pet -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-success border-bottom pb-2">
+                                    <i class="bi bi-info-circle"></i> Informações do Pet
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="nomePet" class="form-label">Nome do Pet *</label>
+                                        <input type="text" class="form-control" id="nomePet" 
+                                               placeholder="Digite o nome do seu pet" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="tipoAnimal" class="form-label">Tipo de Animal *</label>
+                                        <select class="form-select" id="tipoAnimal" required onchange="atualizarRacas()">
+                                            <option value="">Selecione...</option>
+                                            <option value="cao">Cachorro</option>
+                                            <option value="gato">Gato</option>
+                                            <option value="ave">Ave</option>
+                                            <option value="roedor">Roedor</option>
+                                            <option value="outro">Outro</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="raca" class="form-label">Raça *</label>
+                                        <select class="form-select" id="raca" required>
+                                            <option value="">Selecione primeiro o tipo</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="racaOutro" class="form-label">Ou especifique a raça</label>
+                                        <input type="text" class="form-control" id="racaOutro" 
+                                               placeholder="Digite a raça se não encontrou">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="idade" class="form-label">Idade *</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="idade" 
+                                                   placeholder="0" required min="0" max="30">
+                                            <span class="input-group-text">anos</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="peso" class="form-label">Peso *</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="peso" 
+                                                   placeholder="0.0" required min="0.1" max="100" step="0.1">
+                                            <span class="input-group-text">kg</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Sexo *</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="sexoPet" id="sexoMacho" value="M" required>
+                                                <label class="form-check-label" for="sexoMacho">Macho</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="sexoPet" id="sexoFemea" value="F">
+                                                <label class="form-check-label" for="sexoFemea">Fêmea</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Características Físicas -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-success border-bottom pb-2">
+                                    <i class="bi bi-palette"></i> Características Físicas
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cor" class="form-label">Cor Principal *</label>
+                                        <input type="text" class="form-control" id="cor" 
+                                               placeholder="Ex: Preto, Branco, Caramelo" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="porte" class="form-label">Porte *</label>
+                                        <select class="form-select" id="porte" required>
+                                            <option value="">Selecione...</option>
+                                            <option value="pequeno">Pequeno (até 10kg)</option>
+                                            <option value="medio">Médio (10-25kg)</option>
+                                            <option value="grande">Grande (acima de 25kg)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label for="caracteristicas" class="form-label">Características Marcantes</label>
+                                        <textarea class="form-control" id="caracteristicas" 
+                                                  placeholder="Manchas, cicatrizes, características especiais..." 
+                                                  rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Saúde e Comportamento -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-success border-bottom pb-2">
+                                    <i class="bi bi-heart-pulse"></i> Saúde e Comportamento
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="vacinacao" class="form-label">Situação Vacinal</label>
+                                        <select class="form-select" id="vacinacao">
+                                            <option value="">Selecione...</option>
+                                            <option value="em-dia">Em dia</option>
+                                            <option value="atrasada">Atrasada</option>
+                                            <option value="nao-vacinado">Não vacinado</option>
+                                            <option value="nao-sei">Não sei informar</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="castrado" class="form-label">Castrado?</label>
+                                        <select class="form-select" id="castrado">
+                                            <option value="">Selecione...</option>
+                                            <option value="sim">Sim</option>
+                                            <option value="nao">Não</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Temperamento *</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="temperamento" id="temperamentoCalmo" value="calmo" required>
+                                                <label class="form-check-label" for="temperamentoCalmo">Calmo</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="temperamento" id="temperamentoAtivo" value="ativo">
+                                                <label class="form-check-label" for="temperamentoAtivo">Ativo</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="temperamento" id="temperamentoTimido" value="timido">
+                                                <label class="form-check-label" for="temperamentoTimido">Tímido</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Alergias ou Condições Especiais</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="alergiaAlimentar">
+                                        <label class="form-check-label" for="alergiaAlimentar">
+                                            Alergia alimentar
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="problemaPele">
+                                        <label class="form-check-label" for="problemaPele">
+                                            Problema de pele
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="problemaArticulacao">
+                                        <label class="form-check-label" for="problemaArticulacao">
+                                            Problema de articulação
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="outraCondicao">
+                                        <label class="form-check-label" for="outraCondicao">
+                                            Outra condição
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="observacoesSaude" class="form-label">Observações de Saúde</label>
+                                    <textarea class="form-control" id="observacoesSaude" 
+                                              placeholder="Medicações, tratamentos em andamento, etc..." 
+                                              rows="3"></textarea>
+                                </div>
+                            </fieldset>
+
+                            <!-- Preferências de Atendimento -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-success border-bottom pb-2">
+                                    <i class="bi bi-star"></i> Preferências de Atendimento
+                                </legend>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">O pet se dá bem com:</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="bemComOutrosPets">
+                                                <label class="form-check-label" for="bemComOutrosPets">
+                                                    Outros pets
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="bemComPessoas">
+                                                <label class="form-check-label" for="bemComPessoas">
+                                                    Pessoas
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="bemComCriancas">
+                                                <label class="form-check-label" for="bemComCriancas">
+                                                    Crianças
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="preferenciasBanho" class="form-label">Preferências para Banho/Tosa</label>
+                                    <textarea class="form-control" id="preferenciasBanho" 
+                                              placeholder="Cortes preferidos, produtos específicos, cuidados especiais..." 
+                                              rows="3"></textarea>
+                                </div>
+                            </fieldset>
+
+                            <!-- Foto do Pet -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-success border-bottom pb-2">
+                                    <i class="bi bi-camera"></i> Foto do Pet
+                                </legend>
+                                
+                                <div class="mb-3">
+                                    <label for="fotoPet" class="form-label">Enviar Foto (Opcional)</label>
+                                    <input type="file" class="form-control" id="fotoPet" 
+                                           accept="image/*">
+                                    <div class="form-text">Formatos aceitos: JPG, PNG, GIF. Tamanho máximo: 5MB</div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Botões -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="reset" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-arrow-clockwise"></i> Limpar
+                                </button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-check-lg"></i> Cadastrar Pet
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Link para agendamento -->
+                <div class="text-center mt-4">
+                    <p>Pet cadastrado com sucesso? 
+                        <a href="agendamento.html" class="btn btn-outline-success btn-sm ms-2">
+                            <i class="bi bi-calendar-plus"></i> Fazer Agendamento
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>PetShop Patas Felizes</h5>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2010</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Contato</h5>
+                    <p><i class="bi bi-telephone"></i> (11) 1234-5678</p>
+                    <p><i class="bi bi-whatsapp"></i> (11) 98765-4321</p>
+                    <p><i class="bi bi-envelope"></i> contato@patasfelizes.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 PetShop Patas Felizes - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script>
+        // Dados de raças por tipo de animal
+        const racasPorTipo = {
+            cao: ['Labrador', 'Golden Retriever', 'Poodle', 'Bulldog', 'Pug', 'Shih Tzu', 'Vira-lata', 'Outra'],
+            gato: ['Siamês', 'Persa', 'Maine Coon', 'Sphynx', 'Vira-lata', 'Outra'],
+            ave: ['Calopsita', 'Periquito', 'Canário', 'Papagaio', 'Outra'],
+            roedor: ['Hamster', 'Porquinho-da-índia', 'Chinchila', 'Outra'],
+            outro: ['Outro']
+        };
+
+        function atualizarRacas() {
+            const tipoAnimal = document.getElementById('tipoAnimal').value;
+            const racaSelect = document.getElementById('raca');
+            const racaOutroInput = document.getElementById('racaOutro');
+            
+            // Limpar opções anteriores
+            racaSelect.innerHTML = '<option value="">Selecione...</option>';
+            
+            if (tipoAnimal && racasPorTipo[tipoAnimal]) {
+                racasPorTipo[tipoAnimal].forEach(raca => {
+                    const option = document.createElement('option');
+                    option.value = raca.toLowerCase().replace(' ', '-');
+                    option.textContent = raca;
+                    racaSelect.appendChild(option);
+                });
+            }
+            
+            // Mostrar/ocultar campo "outra raça"
+            racaOutroInput.style.display = tipoAnimal ? 'block' : 'none';
+        }
+
+        function validarFormularioPet(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('formCadastroPet');
+            if (form.checkValidity()) {
+                // Simulação de cadastro bem-sucedido
+                alert('Pet cadastrado com sucesso! Agora você pode fazer agendamentos.');
+                form.reset();
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios corretamente.');
+            }
+        }
+
+        // Inicializar o formulário
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarRacas();
+        });
+    </script>
+</body>
+</html>

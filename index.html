@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetShop Patas Felizes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+       
+        .carousel-fixed-height img {
+            object-fit: cover;
+            height: 400px;
+            width: 100%;
+        }
+        
+        .card-fixed-height .card-img-top {
+            object-fit: cover;
+            height: 300%;
+            width: 100%;
+        }
+        
+        .carousel-caption {
+            background: rgba(0,0,0,0.6);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ajustar-enquadramento {
+    object-position: center 20%;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com Navbar Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-heart-pulse"></i> PetShop Patas Felizes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="produtos.html">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicos.html">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agendamento.html">Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-cliente.html">Cadastro Cliente</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-pet.html">Cadastro Pet</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Carousel Bootstrap COM CORREÇÃO DE IMAGENS -->
+    <section class="container mt-4">
+        <div id="carouselPetshop" class="carousel slide carousel-fixed-height" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselPetshop" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carouselPetshop" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carouselPetshop" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                    <img src="assets/imagens/carousel-banho.jpg" class="d-block w-100 ajustar-enquadramento"
+                         alt="Serviço de banho e tosa profissional para pets - profissional realizando tosa em cachorro">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Banho e Tosa Profissional</h5>
+                        <p>Deixe seu pet limpo e cheiroso com nossos serviços especializados</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="assets/imagens/carousel-produtos.jpg" class="d-block w-100"
+                         alt="Variedade de produtos para pets: rações, acessórios e higiene - prateleira organizada com produtos pets">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Produtos de Qualidade</h5>
+                        <p>Encontre tudo que seu pet precisa em um só lugar</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="assets/imagens/carousel-telebusca.jpg" class="d-block w-100 ajustar-enquadramento" 
+                         alt="Serviço de tele-busca para maior comodidade dos clientes - veículo do petshop realizando busca">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Tele-busca Gratuita</h5>
+                        <p>Buscamos e levamos seu pet em casa com todo conforto</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselPetshop" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselPetshop" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <!-- Seção de Boas-vindas -->
+        <section class="text-center mb-5">
+            <h1 class="display-4 text-primary">Bem-vindo ao PetShop Patas Felizes!</h1>
+            <p class="lead">O lugar perfeito para cuidar do seu melhor amigo com amor e profissionalismo</p>
+        </section>
+
+        <!-- Cards de Destaque COM CORREÇÃO DE IMAGENS -->
+        <div class="row g-4">
+            <!-- Card Produtos -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm product-card card-fixed-height">
+                    <img src="assets/imagens/destaque-produtos.jpg" class="card-img-top" 
+                         alt="Diversos produtos para pets em promoção - rações, coleiras e acessórios">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Nossos Produtos</h5>
+                        <p class="card-text flex-grow-1">Encontre rações, acessórios e produtos de higiene para seu pet.</p>
+                        <a href="produtos.html" class="btn btn-primary mt-auto">Ver Produtos</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card Serviços -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm product-card card-fixed-height">
+                    <img src="assets/imagens/destaque-servicos.jpg" class="card-img-top" 
+                         alt="Cachorro sendo atendido no petshop - serviço de banho e tosa profissional">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Nossos Serviços</h5>
+                        <p class="card-text flex-grow-1">Banho, tosa e tele-busca para maior comodidade.</p>
+                        <a href="servicos.html" class="btn btn-primary mt-auto">Ver Serviços</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card Agendamento -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm product-card card-fixed-height">
+                    <img src="assets/imagens/destaque-agendamento.jpg" class="card-img-top" 
+                         alt="Agenda com marcação de horários para serviços - agendamento online fácil">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Agendamento Online</h5>
+                        <p class="card-text flex-grow-1">Agende horários para banho, tosa e tele-busca.</p>
+                        <a href="agendamento.html" class="btn btn-primary mt-auto">Fazer Agendamento</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contador de Clientes Atendidos -->
+        <section class="text-center mt-5 p-4 bg-light rounded">
+            <h3 class="text-secondary">Nossa Trajetória</h3>
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <h2 class="text-primary" id="clientesAtendidos">0</h2>
+                    <p>Clientes Satisfeitos</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="text-primary" id="petsAtendidos">0</h2>
+                    <p>Pets Cuidados</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="text-primary" id="anosExperiencia">0</h2>
+                    <p>Anos de Experiência</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="text-primary" id="servicosRealizados">0</h2>
+                    <p>Serviços Realizados</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Cadastro Rápido -->
+        <section class="mt-5 p-4 bg-primary text-white rounded">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4>Primeira vez aqui?</h4>
+                    <p class="mb-0">Cadastre-se rapidamente e comece a aproveitar todos os nossos serviços!</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="cadastro-cliente.html" class="btn btn-light btn-lg">
+                        <i class="bi bi-person-plus"></i> Fazer Cadastro
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>PetShop Patas Felizes</h5>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2010</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="produtos.html" class="text-light">Produtos</a></li>
+                        <li><a href="servicos.html" class="text-light">Serviços</a></li>
+                        <li><a href="agendamento.html" class="text-light">Agendamento</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato</h5>
+                    <p><i class="bi bi-telephone"></i> (11) 1234-5678</p>
+                    <p><i class="bi bi-whatsapp"></i> (11) 98765-4321</p>
+                    <p><i class="bi bi-envelope"></i> contato@patasfelizes.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 PetShop Patas Felizes - Todos os direitos reservados</p>
+                <p class="small">CNPJ: 12.345.678/0001-90</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script>
+        // Contador animado
+        function animarContador(elemento, valorFinal, duracao) {
+            let valorInicial = 0;
+            let incremento = valorFinal / (duracao / 50);
+            let contador = setInterval(() => {
+                valorInicial += incremento;
+                if (valorInicial >= valorFinal) {
+                    valorInicial = valorFinal;
+                    clearInterval(contador);
+                }
+                elemento.textContent = Math.floor(valorInicial).toLocaleString();
+            }, 50);
+        }
+
+        // Iniciar contadores quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            animarContador(document.getElementById('clientesAtendidos'), 1250, 2000);
+            animarContador(document.getElementById('petsAtendidos'), 890, 2000);
+            animarContador(document.getElementById('anosExperiencia'), 14, 1500);
+            animarContador(document.getElementById('servicosRealizados'), 3560, 2500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Cliente - PetShop Patas Felizes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Cabeçalho com Navbar Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-heart-pulse"></i> PetShop Patas Felizes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="produtos.html">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicos.html">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agendamento.html">Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-cliente.html">Cadastro</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="card-title mb-0">
+                            <i class="bi bi-person-plus"></i> Cadastro do Cliente
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCadastroCliente" onsubmit="validarFormulario(event)">
+                            
+                            <!-- Dados Pessoais -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-primary border-bottom pb-2">
+                                    <i class="bi bi-person-vcard"></i> Dados Pessoais
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="nomeCompleto" class="form-label">Nome Completo *</label>
+                                        <input type="text" class="form-control" id="nomeCompleto" 
+                                               placeholder="Digite seu nome completo" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cpf" class="form-label">CPF *</label>
+                                        <input type="text" class="form-control" id="cpf" 
+                                               placeholder="000.000.000-00" required 
+                                               pattern="\d{3}\.\d{3}\.\d{3}-\d{2}">
+                                        <div class="form-text">Formato: 000.000.000-00</div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="dataNascimento" class="form-label">Data de Nascimento *</label>
+                                        <input type="date" class="form-control" id="dataNascimento" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Sexo *</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="sexo" id="sexoM" value="M" required>
+                                                <label class="form-check-label" for="sexoM">Masculino</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="sexo" id="sexoF" value="F">
+                                                <label class="form-check-label" for="sexoF">Feminino</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="sexo" id="sexoO" value="O">
+                                                <label class="form-check-label" for="sexoO">Outro</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Contato -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-primary border-bottom pb-2">
+                                    <i class="bi bi-telephone"></i> Contato
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="telefone" class="form-label">Telefone *</label>
+                                        <input type="tel" class="form-control" id="telefone" 
+                                               placeholder="(11) 99999-9999" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">E-mail *</label>
+                                        <input type="email" class="form-control" id="email" 
+                                               placeholder="seu@email.com" required>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Endereço -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-primary border-bottom pb-2">
+                                    <i class="bi bi-house"></i> Endereço
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-8 mb-3">
+                                        <label for="logradouro" class="form-label">Logradouro *</label>
+                                        <input type="text" class="form-control" id="logradouro" 
+                                               placeholder="Rua, Avenida, etc." required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="numero" class="form-label">Número *</label>
+                                        <input type="number" class="form-control" id="numero" 
+                                               placeholder="123" required min="1">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="complemento" class="form-label">Complemento</label>
+                                        <input type="text" class="form-control" id="complemento" 
+                                               placeholder="Apartamento, Bloco, etc.">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bairro" class="form-label">Bairro *</label>
+                                        <input type="text" class="form-control" id="bairro" 
+                                               placeholder="Seu bairro" required>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cidade" class="form-label">Cidade *</label>
+                                        <input type="text" class="form-control" id="cidade" 
+                                               placeholder="Sua cidade" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="estado" class="form-label">Estado *</label>
+                                        <select class="form-select" id="estado" required>
+                                            <option value="">Selecione...</option>
+                                            <option value="SP">São Paulo</option>
+                                            <option value="RJ">Rio de Janeiro</option>
+                                            <option value="MG">Minas Gerais</option>
+                                            <option value="ES">Espírito Santo</option>
+                                            <!-- Outros estados... -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cep" class="form-label">CEP *</label>
+                                        <input type="text" class="form-control" id="cep" 
+                                               placeholder="00000-000" required 
+                                               pattern="\d{5}-\d{3}">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Preferências e Termos -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-primary border-bottom pb-2">
+                                    <i class="bi bi-bell"></i> Preferências
+                                </legend>
+                                
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="receberNewsletter">
+                                        <label class="form-check-label" for="receberNewsletter">
+                                            Desejo receber newsletter com promoções e novidades
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="aceitarWhatsapp">
+                                        <label class="form-check-label" for="aceitarWhatsapp">
+                                            Posso ser contactado via WhatsApp
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Termos e Condições -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="aceitarTermos" required>
+                                    <label class="form-check-label" for="aceitarTermos">
+                                        Li e aceito os <a href="#" data-bs-toggle="modal" data-bs-target="#termosModal">termos e condições</a> *
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Botões -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="reset" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-arrow-clockwise"></i> Limpar
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg"></i> Cadastrar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Link para cadastro do pet -->
+                <div class="text-center mt-4">
+                    <p>Já cadastrou seu pet? 
+                        <a href="cadastro-pet.html" class="btn btn-outline-primary btn-sm ms-2">
+                            <i class="bi bi-plus-circle"></i> Cadastrar Pet
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Termos e Condições -->
+    <div class="modal fade" id="termosModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Termos e Condições</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Termos e condições de uso do PetShop Patas Felizes...</p>
+                    <!-- Conteúdo dos termos -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>PetShop Patas Felizes</h5>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2010</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Contato</h5>
+                    <p><i class="bi bi-telephone"></i> (11) 1234-5678</p>
+                    <p><i class="bi bi-whatsapp"></i> (11) 98765-4321</p>
+                    <p><i class="bi bi-envelope"></i> contato@patasfelizes.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 PetShop Patas Felizes - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script>
+        function validarFormulario(event) {
+            event.preventDefault();
+            
+            // Validação básica - em produção seria mais robusta
+            const form = document.getElementById('formCadastroCliente');
+            if (form.checkValidity()) {
+                // Simulação de cadastro bem-sucedido
+                alert('Cadastro realizado com sucesso! Agora você pode cadastrar seu pet.');
+                form.reset();
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios corretamente.');
+            }
+        }
+
+        // Máscaras para os campos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Máscara para CPF
+            const cpf = document.getElementById('cpf');
+            cpf.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                }
+                e.target.value = value;
+            });
+
+            // Máscara para Telefone
+            const telefone = document.getElementById('telefone');
+            telefone.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{2})(\d)/, '($1) $2');
+                    value = value.replace(/(\d{5})(\d)/, '$1-$2');
+                }
+                e.target.value = value;
+            });
+
+            // Máscara para CEP
+            const cep = document.getElementById('cep');
+            cep.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 8) {
+                    value = value.replace(/(\d{5})(\d)/, '$1-$2');
+                }
+                e.target.value = value;
+            });
+        });
+    </script>
+</body>
+</html>

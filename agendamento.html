@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento - PetShop Patas Felizes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Bootstrap Datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <!-- Cabeçalho com Navbar Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-warning">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-heart-pulse"></i> PetShop Patas Felizes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="produtos.html">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="servicos.html">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="agendamento.html">Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-cliente.html">Cadastro Cliente</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-pet.html">Cadastro Pet</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h2 class="card-title mb-0">
+                            <i class="bi bi-calendar-check"></i> Agendamento de Serviços
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="formAgendamento" onsubmit="processarAgendamento(event)">
+                            
+                            <!-- Seleção do Pet -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-warning border-bottom pb-2">
+                                    <i class="bi bi-heart"></i> Seleção do Pet
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="petSelecionado" class="form-label">Selecione seu Pet *</label>
+                                        <select class="form-select" id="petSelecionado" required onchange="atualizarInfoPet()">
+                                            <option value="">Selecione um pet...</option>
+                                            <option value="rex">Rex - Labrador - 3 anos</option>
+                                            <option value="luna">Luna - Siamesa - 2 anos</option>
+                                            <option value="max">Max - Vira-lata - 5 anos</option>
+                                        </select>
+                                        <div class="form-text">
+                                            <a href="cadastro-pet.html" class="text-warning">
+                                                <i class="bi bi-plus-circle"></i> Cadastrar novo pet
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div id="infoPet" class="p-3 bg-light rounded" style="display: none;">
+                                            <h6>Informações do Pet:</h6>
+                                            <p class="mb-1" id="petTipo"></p>
+                                            <p class="mb-1" id="petRaca"></p>
+                                            <p class="mb-0" id="petIdade"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Seleção do Serviço -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-warning border-bottom pb-2">
+                                    <i class="bi bi-scissors"></i> Serviço Desejado
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Tipo de Serviço *</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="radio" name="tipoServico" id="banhoTosa" value="banho-tosa" required checked>
+                                            <label class="form-check-label" for="banhoTosa">
+                                                <strong>Banho e Tosa Completo</strong>
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoServico" id="banhoSimples" value="banho-simples">
+                                            <label class="form-check-label" for="banhoSimples">
+                                                <strong>Apenas Banho</strong>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="observacoesServico" class="form-label">Observações do Serviço</label>
+                                        <textarea class="form-control" id="observacoesServico" 
+                                                  placeholder="Corte específico, produtos preferidos, cuidados especiais..." 
+                                                  rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Método de Agendamento -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-warning border-bottom pb-2">
+                                    <i class="bi bi-truck"></i> Método de Agendamento
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Como prefere o atendimento? *</label>
+                                        <div class="form-check mb-3">
+                                            <input class="form-check-input" type="radio" name="metodoAgendamento" id="teleBusca" value="tele-busca" required>
+                                            <label class="form-check-label" for="teleBusca">
+                                                <strong>Tele-busca</strong><br>
+                                                <small class="text-muted">Buscamos e levamos seu pet em casa</small>
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="metodoAgendamento" id="local" value="local" checked>
+                                            <label class="form-check-label" for="local">
+                                                <strong>Entrega no Local</strong><br>
+                                                <small class="text-muted">Você traz e busca seu pet</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div id="infoTeleBusca" class="p-3 bg-info text-white rounded" style="display: none;">
+                                            <h6><i class="bi bi-info-circle"></i> Informações da Tele-busca</h6>
+                                            <p class="mb-1">• Busca e entrega inclusas</p>
+                                            <p class="mb-1">• Horário flexível</p>
+                                            <p class="mb-0">• Taxa adicional: R$ 15,00</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Data e Horário -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-warning border-bottom pb-2">
+                                    <i class="bi bi-clock"></i> Data e Horário
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="dataAgendamento" class="form-label">Data do Agendamento *</label>
+                                        <input type="text" class="form-control" id="dataAgendamento" 
+                                               placeholder="Selecione a data" required
+                                               data-alt-input="true">
+                                        <div class="form-text">Disponível de segunda a sábado</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="horarioAgendamento" class="form-label">Horário *</label>
+                                        <select class="form-select" id="horarioAgendamento" required>
+                                            <option value="">Selecione o horário</option>
+                                            <option value="08:00">08:00</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="17:00">17:00</option>
+                                        </select>
+                                        <div class="form-text">Horários disponíveis: 8h-12h e 14h-18h</div>
+                                    </div>
+                                </div>
+
+                                <!-- Calendário de Visualização -->
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header bg-light">
+                                                <h6 class="mb-0"><i class="bi bi-calendar-week"></i> Próximas Datas Disponíveis</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row text-center">
+                                                    <div class="col-md-3 mb-2">
+                                                        <div class="p-2 border rounded bg-success text-white">
+                                                            <small>Segunda</small><br>
+                                                            <strong>10/02</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mb-2">
+                                                        <div class="p-2 border rounded bg-success text-white">
+                                                            <small>Terça</small><br>
+                                                            <strong>11/02</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mb-2">
+                                                        <div class="p-2 border rounded bg-success text-white">
+                                                            <small>Quarta</small><br>
+                                                            <strong>12/02</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mb-2">
+                                                        <div class="p-2 border rounded bg-warning text-dark">
+                                                            <small>Quinta</small><br>
+                                                            <strong>13/02</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Resumo e Confirmação -->
+                            <fieldset class="mb-4">
+                                <legend class="h5 text-warning border-bottom pb-2">
+                                    <i class="bi bi-receipt"></i> Resumo do Agendamento
+                                </legend>
+                                
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div id="resumoAgendamento" class="p-3 bg-light rounded">
+                                            <p class="text-muted mb-0">Preencha todos os campos para ver o resumo</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-3">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="emailConfirmacao" class="form-label">E-mail para Confirmação *</label>
+                                        <input type="email" class="form-control" id="emailConfirmacao" 
+                                               placeholder="seu@email.com" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="telefoneConfirmacao" class="form-label">Telefone para Contato *</label>
+                                        <input type="tel" class="form-control" id="telefoneConfirmacao" 
+                                               placeholder="(11) 99999-9999" required>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Termos -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="confirmacaoAgendamento" required>
+                                    <label class="form-check-label" for="confirmacaoAgendamento">
+                                        Confirmo que todas as informações estão corretas e estou ciente das 
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#politicasModal">políticas de agendamento</a> *
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Botões -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="button" class="btn btn-secondary me-md-2" onclick="limparAgendamento()">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="bi bi-calendar-check"></i> Confirmar Agendamento
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Informações Adicionais -->
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-clock-history display-6 text-warning"></i>
+                                <h5>Duração</h5>
+                                <p>Banho e tosa: 2-3 horas<br>Somente banho: 1-2 horas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-telephone display-6 text-warning"></i>
+                                <h5>Contato</h5>
+                                <p>Dúvidas?<br>(11) 1234-5678</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="bi bi-exclamation-triangle display-6 text-warning"></i>
+                                <h5>Cancelamento</h5>
+                                <p>Cancele com até 24h de antecedência</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Políticas de Agendamento -->
+    <div class="modal fade" id="politicasModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Políticas de Agendamento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Horários de Funcionamento:</h6>
+                    <ul>
+                        <li>Segunda a Sexta: 8h às 18h</li>
+                        <li>Sábados: 8h às 16h</li>
+                    </ul>
+                    
+                    <h6>Política de Cancelamento:</h6>
+                    <p>Cancelamentos devem ser feitos com até 24 horas de antecedência.</p>
+                    
+                    <h6>Tele-busca:</h6>
+                    <p>Disponível dentro de um raio de 10km. Taxa adicional de R$ 15,00.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>PetShop Patas Felizes</h5>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2010</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Contato</h5>
+                    <p><i class="bi bi-telephone"></i> (11) 1234-5678</p>
+                    <p><i class="bi bi-whatsapp"></i> (11) 98765-4321</p>
+                    <p><i class="bi bi-envelope"></i> contato@patasfelizes.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 PetShop Patas Felizes - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Flatpickr (Datepicker) -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/pt.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script>
+        // Inicializar datepicker
+        document.addEventListener('DOMContentLoaded', function() {
+            flatpickr("#dataAgendamento", {
+                locale: "pt",
+                minDate: "today",
+                dateFormat: "d/m/Y",
+                disable: [
+                    function(date) {
+                        // Desabilitar domingos
+                        return date.getDay() === 0;
+                    }
+                ]
+            });
+
+            // Mostrar/ocultar info da tele-busca
+            document.querySelectorAll('input[name="metodoAgendamento"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    document.getElementById('infoTeleBusca').style.display = 
+                        this.value === 'tele-busca' ? 'block' : 'none';
+                    atualizarResumo();
+                });
+            });
+
+            // Atualizar resumo quando campos mudarem
+            document.querySelectorAll('#formAgendamento input, #formAgendamento select').forEach(element => {
+                element.addEventListener('change', atualizarResumo);
+            });
+        });
+
+        function atualizarInfoPet() {
+            const petSelect = document.getElementById('petSelecionado');
+            const infoDiv = document.getElementById('infoPet');
+            
+            if (petSelect.value) {
+                // Simular dados do pet (em produção viria do backend)
+                const pets = {
+                    'rex': { tipo: 'Cachorro', raca: 'Labrador', idade: '3 anos' },
+                    'luna': { tipo: 'Gato', raca: 'Siamesa', idade: '2 anos' },
+                    'max': { tipo: 'Cachorro', raca: 'Vira-lata', idade: '5 anos' }
+                };
+                
+                const pet = pets[petSelect.value];
+                document.getElementById('petTipo').textContent = `Tipo: ${pet.tipo}`;
+                document.getElementById('petRaca').textContent = `Raça: ${pet.raca}`;
+                document.getElementById('petIdade').textContent = `Idade: ${pet.idade}`;
+                infoDiv.style.display = 'block';
+            } else {
+                infoDiv.style.display = 'none';
+            }
+            atualizarResumo();
+        }
+
+        function atualizarResumo() {
+            const resumoDiv = document.getElementById('resumoAgendamento');
+            const petSelect = document.getElementById('petSelecionado');
+            const servico = document.querySelector('input[name="tipoServico"]:checked');
+            const metodo = document.querySelector('input[name="metodoAgendamento"]:checked');
+            const data = document.getElementById('dataAgendamento').value;
+            const horario = document.getElementById('horarioAgendamento').value;
+
+            if (petSelect.value && servico && metodo && data && horario) {
+                const precoBase = servico.value === 'banho-tosa' ? 45 : 30;
+                const taxaTeleBusca = metodo.value === 'tele-busca' ? 15 : 0;
+                const total = precoBase + taxaTeleBusca;
+
+                resumoDiv.innerHTML = `
+                    <h6>Resumo do Agendamento:</h6>
+                    <div class="row">
+                        <div class="col-6">
+                            <strong>Pet:</strong> ${petSelect.options[petSelect.selectedIndex].text}<br>
+                            <strong>Serviço:</strong> ${servico.value === 'banho-tosa' ? 'Banho e Tosa' : 'Apenas Banho'}<br>
+                            <strong>Método:</strong> ${metodo.value === 'tele-busca' ? 'Tele-busca' : 'Entrega no Local'}
+                        </div>
+                        <div class="col-6">
+                            <strong>Data:</strong> ${data}<br>
+                            <strong>Horário:</strong> ${horario}<br>
+                            <strong>Total:</strong> R$ ${total},00
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function processarAgendamento(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('formAgendamento');
+            if (form.checkValidity()) {
+                // Simulação de agendamento bem-sucedido
+                const servico = document.querySelector('input[name="tipoServico"]:checked').value;
+                const metodo = document.querySelector('input[name="metodoAgendamento"]:checked').value;
+                const data = document.getElementById('dataAgendamento').value;
+                const horario = document.getElementById('horarioAgendamento').value;
+                
+                alert(`Agendamento confirmado!\n\nServiço: ${servico === 'banho-tosa' ? 'Banho e Tosa' : 'Apenas Banho'}\nMétodo: ${metodo === 'tele-busca' ? 'Tele-busca' : 'Entrega no Local'}\nData: ${data}\nHorário: ${horario}\n\nUm e-mail de confirmação foi enviado.`);
+                
+                form.reset();
+                document.getElementById('resumoAgendamento').innerHTML = '<p class="text-muted mb-0">Preencha todos os campos para ver o resumo</p>';
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+            }
+        }
+
+        function limparAgendamento() {
+            if (confirm('Deseja cancelar este agendamento?')) {
+                document.getElementById('formAgendamento').reset();
+                document.getElementById('resumoAgendamento').innerHTML = '<p class="text-muted mb-0">Preencha todos os campos para ver o resumo</p>';
+            }
+        }
+    </script>
+</body>
+</html>

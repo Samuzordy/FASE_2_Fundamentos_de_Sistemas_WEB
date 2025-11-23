@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - PetShop Patas Felizes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .service-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .service-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .price-tag {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .benefit-list li {
+            margin-bottom: 0.5rem;
+        }
+        .badge-telebusca {
+            background-color: #20c997;
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .comparison-table th {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com Navbar Bootstrap -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-info">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <i class="bi bi-heart-pulse"></i> PetShop Patas Felizes
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Início</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="produtos.html">Produtos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="servicos.html">Serviços</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agendamento.html">Agendamento</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cadastro-cliente.html">Cadastro</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <!-- Header da Página -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-info mb-3">Nossos Serviços</h1>
+                <p class="lead">Cuidamos do seu pet com todo carinho e profissionalismo que ele merece</p>
+            </div>
+        </div>
+
+        <!-- Cards de Serviços -->
+        <div class="row g-4 mb-5">
+            <!-- Serviço 1 - Banho e Tosa com Tele-busca -->
+            <div class="col-lg-6">
+                <div class="card service-card h-100 border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="card-title mb-0">
+                                <i class="bi bi-truck"></i> Banho e Tosa com Tele-busca
+                            </h4>
+                            <span class="badge badge-telebusca bg-success">Mais Procurado</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-truck service-icon text-primary"></i>
+                            <div class="price-tag text-primary">R$ 60,00</div>
+                            <p class="text-muted">Serviço completo com busca e entrega em domicílio</p>
+                        </div>
+
+                        <h5 class="text-primary">O que inclui:</h5>
+                        <ul class="benefit-list list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Busca do seu pet em casa</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Banho com produtos hipoalergênicos</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tosa higiênica ou na tesoura</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Secagem profissional</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Entrega em domicílio</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Corte de unhas</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Limpeza de ouvidos</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Brincadeira e carinho</li>
+                        </ul>
+
+                        <div class="mt-4">
+                            <h6><i class="bi bi-clock text-primary me-2"></i>Duração Estimada:</h6>
+                            <p class="mb-3">2-3 horas (incluindo transporte)</p>
+                            
+                            <h6><i class="bi bi-geo-alt text-primary me-2"></i>Área de Cobertura:</h6>
+                            <p class="mb-3">Raio de 10km do petshop</p>
+                            
+                            <h6><i class="bi bi-calendar text-primary me-2"></i>Disponibilidade:</h6>
+                            <p>Segunda a Sábado, 8h às 18h</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-primary w-100" onclick="agendarServico('banho-tosa-telebusca')">
+                            <i class="bi bi-calendar-plus me-2"></i>Agendar com Tele-busca
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Serviço 2 - Banho e Tosa sem Tele-busca -->
+            <div class="col-lg-6">
+                <div class="card service-card h-100 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="card-title mb-0">
+                            <i class="bi bi-shop"></i> Banho e Tosa no Local
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-shop service-icon text-success"></i>
+                            <div class="price-tag text-success">R$ 45,00</div>
+                            <p class="text-muted">Serviço completo para clientes que trazem e buscam seu pet</p>
+                        </div>
+
+                        <h5 class="text-success">O que inclui:</h5>
+                        <ul class="benefit-list list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Banho com produtos hipoalergênicos</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tosa higiênica ou na tesoura</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Secagem profissional</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Corte de unhas</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Limpeza de ouvidos</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Brincadeira e carinho</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Área de espera climatizada</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Wi-Fi gratuito</li>
+                        </ul>
+
+                        <div class="mt-4">
+                            <h6><i class="bi bi-clock text-success me-2"></i>Duração Estimada:</h6>
+                            <p class="mb-3">1-2 horas</p>
+                            
+                            <h6><i class="bi bi-cup-straw text-success me-2"></i>Comodidades:</h6>
+                            <p class="mb-3">Café, água e área de descanso</p>
+                            
+                            <h6><i class="bi bi-calendar text-success me-2"></i>Disponibilidade:</h6>
+                            <p>Segunda a Sábado, 8h às 18h</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-success w-100" onclick="agendarServico('banho-tosa-local')">
+                            <i class="bi bi-calendar-plus me-2"></i>Agendar no Local
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Comparação -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h4 class="card-title mb-0">
+                            <i class="bi bi-graph-up"></i> Comparação dos Serviços
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Característica</th>
+                                        <th class="text-center text-primary">Com Tele-busca</th>
+                                        <th class="text-center text-success">No Local</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Preço</td>
+                                        <td class="text-center text-primary">R$ 60,00</td>
+                                        <td class="text-center text-success">R$ 45,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Busca e Entrega</td>
+                                        <td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                                        <td class="text-center"><i class="bi bi-x-circle-fill text-danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Duração Total</td>
+                                        <td class="text-center">2-3 horas</td>
+                                        <td class="text-center">1-2 horas</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Área de Espera</td>
+                                        <td class="text-center"><i class="bi bi-x-circle-fill text-danger"></i></td>
+                                        <td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Flexibilidade de Horário</td>
+                                        <td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                                        <td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Indicado Para</td>
+                                        <td class="text-center">Pessoas ocupadas, idosos, múltiplos pets</td>
+                                        <td class="text-center">Quem prefere acompanhar o processo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Serviços Adicionais -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Serviços Adicionais</h3>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-scissors service-icon text-warning"></i>
+                        <h5 class="card-title">Tosa na Tesoura</h5>
+                        <p class="card-text">Tosa especializada com tesoura para raças específicas ou cortes personalizados.</p>
+                        <div class="price-tag text-warning">+ R$ 20,00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-droplet service-icon text-info"></i>
+                        <h5 class="card-title">Hidratação</h5>
+                        <p class="card-text">Tratamento hidratante para pelagem ressecada, deixando o pelo macio e brilhante.</p>
+                        <div class="price-tag text-info">+ R$ 15,00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card service-card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-bug service-icon text-danger"></i>
+                        <h5 class="card-title">Antipulgas</h5>
+                        <p class="card-text">Aplicação de produto antipulgas e carrapatos durante o banho.</p>
+                        <div class="price-tag text-danger">+ R$ 25,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processo de Atendimento -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card service-highlight">
+                    <div class="card-body">
+                        <h3 class="text-center mb-4 text-white">Como Funciona Nosso Processo</h3>
+                        <div class="row text-center">
+                            <div class="col-md-3 mb-3">
+                                <div class="bg-white rounded-circle p-3 mx-auto mb-2" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-calendar-check text-primary fs-2"></i>
+                                </div>
+                                <h5 class="text-white">1. Agendamento</h5>
+                                <p class="text-white-50">Escolha data, horário e serviço pelo site ou telefone</p>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="bg-white rounded-circle p-3 mx-auto mb-2" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-truck text-primary fs-2"></i>
+                                </div>
+                                <h5 class="text-white">2. Busca</h5>
+                                <p class="text-white-50">Buscamos seu pet no horário agendado (tele-busca)</p>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="bg-white rounded-circle p-3 mx-auto mb-2" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-scissors text-primary fs-2"></i>
+                                </div>
+                                <h5 class="text-white">3. Serviço</h5>
+                                <p class="text-white-50">Realizamos o serviço com produtos de qualidade</p>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="bg-white rounded-circle p-3 mx-auto mb-2" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-house text-primary fs-2"></i>
+                                </div>
+                                <h5 class="text-white">4. Entrega</h5>
+                                <p class="text-white-50">Devolvemos seu pet limpo, cheiroso e feliz em casa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal fade" id="confirmacaoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmar Agendamento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalMessage">Deseja prosseguir com o agendamento?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="redirecionarAgendamento()">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>PetShop Patas Felizes</h5>
+                    <p>Cuidando do seu pet com amor e dedicação desde 2010</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Horário de Funcionamento</h5>
+                    <p>Segunda a Sexta: 8h-20h<br>
+                       Sábados: 8h-18h<br>
+                       Domingos: 9h-13h</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato</h5>
+                    <p><i class="bi bi-telephone"></i> (11) 1234-5678</p>
+                    <p><i class="bi bi-whatsapp"></i> (11) 98765-4321</p>
+                    <p><i class="bi bi-envelope"></i> contato@patasfelizes.com</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 PetShop Patas Felizes - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript Customizado -->
+    <script>
+        let servicoSelecionado = '';
+
+        function agendarServico(tipoServico) {
+            servicoSelecionado = tipoServico;
+            const modal = new bootstrap.Modal(document.getElementById('confirmacaoModal'));
+            const servicos = {
+                'banho-tosa-telebusca': 'Banho e Tosa com Tele-busca - R$ 60,00',
+                'banho-tosa-local': 'Banho e Tosa no Local - R$ 45,00'
+            };
+            
+            document.getElementById('modalMessage').textContent = 
+                `Deseja agendar o serviço: ${servicos[tipoServico]}?`;
+            modal.show();
+        }
+
+        function redirecionarAgendamento() {
+            // Fechar modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmacaoModal'));
+            modal.hide();
+            
+            // Redirecionar para página de agendamento com parâmetros
+            window.location.href = `agendamento.html?servico=${servicoSelecionado}`;
+        }
+
+        // Animação de contagem para preços
+        function animarContagemPreco(elemento, valorFinal) {
+            let valorAtual = 0;
+            const incremento = valorFinal / 50;
+            const timer = setInterval(() => {
+                valorAtual += incremento;
+                if (valorAtual >= valorFinal) {
+                    valorAtual = valorFinal;
+                    clearInterval(timer);
+                }
+                elemento.textContent = `R$ ${valorAtual.toFixed(2)}`;
+            }, 20);
+        }
+
+        // Efeito de digitação para títulos
+        function typeWriter(elemento, texto, velocidade = 100) {
+            let i = 0;
+            elemento.innerHTML = '';
+            function typing() {
+                if (i < texto.length) {
+                    elemento.innerHTML += texto.charAt(i);
+                    i++;
+                    setTimeout(typing, velocidade);
+                }
+            }
+            typing();
+        }
+
+        // Inicializar animações quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animar preços
+            document.querySelectorAll('.price-tag').forEach(precoElement => {
+                const precoTexto = precoElement.textContent.replace('R$ ', '').replace(',', '.');
+                const precoNumero = parseFloat(precoTexto);
+                animarContagemPreco(precoElement, precoNumero);
+            });
+
+            // Adicionar efeito de hover nos cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Contador de serviços realizados
+            const contadorServicos = document.createElement('div');
+            contadorServicos.className = 'text-center mt-4';
+            contadorServicos.innerHTML = `
+                <div class="bg-light rounded p-3">
+                    <h4 class="text-info">Já realizamos mais de <span id="contador">0</span> serviços!</h4>
+                </div>
+            `;
+            document.querySelector('main').appendChild(contadorServicos);
+
+            let count = 0;
+            const target = 3560;
+            const contadorElement = document.getElementById('contador');
+            const timer = setInterval(() => {
+                count += Math.ceil(target / 100);
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                }
+                contadorElement.textContent = count.toLocaleString();
+            }, 50);
+        });
+
+        // Função para calcular orçamento personalizado
+        function calcularOrcamento() {
+            const servicoBase = document.querySelector('input[name="servicoBase"]:checked').value;
+            const adicionalTosa = document.getElementById('adicionalTosa').checked;
+            const adicionalHidratacao = document.getElementById('adicionalHidratacao').checked;
+            const adicionalAntipulgas = document.getElementById('adicionalAntipulgas').checked;
+
+            let total = servicoBase === 'telebusca' ? 60 : 45;
+            if (adicionalTosa) total += 20;
+            if (adicionalHidratacao) total += 15;
+            if (adicionalAntipulgas) total += 25;
+
+            alert(`Orçamento estimado: R$ ${total},00\n\nServiço Base: R$ ${servicoBase === 'telebusca' ? '60,00' : '45,00'}\nTosa na Tesoura: ${adicionalTosa ? 'R$ 20,00' : 'Não'}\nHidratação: ${adicionalHidratacao ? 'R$ 15,00' : 'Não'}\nAntipulgas: ${adicionalAntipulgas ? 'R$ 25,00' : 'Não'}`);
+        }
+    </script>
+</body>
+</html>
